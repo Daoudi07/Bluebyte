@@ -1,0 +1,1458 @@
+You are refactoring an existing single-page HTML/CSS/JS website for a French automotive garage. Apply ALL modifications below with precision. Preserve existing functionality while implementing requested features.
+
+TECH STACK:
+- HTML5 semantic markup
+- Tailwind CSS 3.x via CDN (utility-first approach)
+- Vanilla JavaScript ES6+ (NO frameworks, NO React/Next.js)
+- Font Awesome 6.x for icons
+- Google Fonts (Inter font family)
+
+PRIMARY OBJECTIVES:
+1. Fix critical runtime errors (chatbot plugin conflict)
+2. Implement image asset management (hero, services, about section)
+3. Add new interactive sections (reviews carousel, brand ticker)
+4. Optimize mobile responsiveness and touch targets
+5. Enhance SEO markup and performance
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 1: CHATBOT WIDGET - ELIMINATE RUNTIME ERROR & REFACTOR
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEM ANALYSIS:
+- Current implementation attempts to load React/Next.js components via __next/static/chunks
+- Throws "[plugin:runtime-error-plugin] unknown replitg error" in browser console
+- Breaks on both desktop and mobile viewports
+
+SOLUTION:
+Completely REMOVE existing chatbot implementation and REPLACE with pure vanilla JavaScript solution.
+
+STEP 1: DELETE existing chatbot <div> and all associated <script> tags that reference:
+- window.Replit
+- __next/static
+- React.createElement
+- Any external chatbot libraries
+
+STEP 2: INSERT this self-contained chatbot widget before closing </body> tag:
+```html
+<!-- ============================================ -->
+<!-- CHATBOT WIDGET - VANILLA JS IMPLEMENTATION -->
+<!-- ============================================ -->
+<div id="chatbot-container">
+  <!-- Floating Action Button -->
+  <button 
+    id="chatbot-fab" 
+    class="fixed w-16 h-16 bg-orange-500 hover:bg-orange-600 rounded-full shadow-2xl flex items-center justify-center z-[9999] transition-all duration-300 hover:scale-110 active:scale-95"
+    style="bottom: 6rem; right: 1.5rem;"
+    aria-label="Ouvrir le chatbot"
+    type="button">
+    <i class="fas fa-comments text-white text-2xl"></i>
+  </button>
+  
+  <!-- Chat Window Modal -->
+  <div 
+    id="chatbot-modal" 
+    class="hidden fixed bg-white rounded-2xl shadow-2xl z-[9998] overflow-hidden"
+    style="bottom: 7rem; right: 1.5rem; width: 380px; max-width: calc(100vw - 3rem); height: 550px; max-height: 80vh;">
+    
+    <!-- Header Bar -->
+    <div class="bg-gradient-to-r from-slate-800 to-slate-900 px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Online Indicator -->
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+        </span>
+        <h3 class="text-white font-semibold text-base">Assistant Okay Centre Auto</h3>
+      </div>
+      <button 
+        id="chatbot-close" 
+        class="text-white hover:text-orange-400 transition-colors duration-200"
+        aria-label="Fermer le chatbot"
+        type="button">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+    
+    <!-- Messages Container with Scroll -->
+    <div 
+      id="chatbot-messages" 
+      class="overflow-y-auto bg-gray-50 px-4 py-4 space-y-4"
+      style="height: calc(100% - 140px);">
+      
+      <!-- Initial Bot Message -->
+      <div class="flex justify-start animate-fade-in">
+        <div class="bg-white px-4 py-3 rounded-2xl rounded-tl-sm shadow-md max-w-[85%]">
+          <p class="text-gray-800 text-sm leading-relaxed">
+            Bonjour! 👋 Je suis l'assistant virtuel d'<strong>Okay Centre Auto</strong>. 
+            Comment puis-je vous aider aujourd'hui?
+          </p>
+        </div>
+      </div>
+      
+      <!-- Action Buttons (Initial) -->
+      <div id="chatbot-actions-initial" class="flex flex-wrap gap-2">
+        <button 
+          class="chatbot-action-btn bg-orange-100 hover:bg-orange-200 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200"
+          data-action="devis">
+          💰 Demander un devis
+        </button>
+        <button 
+          class="chatbot-action-btn bg-orange-100 hover:bg-orange-200 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200"
+          data-action="rdv">
+          📅 Prendre RDV
+        </button>
+        <button 
+          class="chatbot-action-btn bg-orange-100 hover:bg-orange-200 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200"
+          data-action="tarifs">
+          📋 Voir les tarifs
+        </button>
+      </div>
+      
+      <!-- User Message 1 (Hidden initially) -->
+      <div id="user-msg-1" class="hidden flex justify-end animate-slide-in">
+        <div class="bg-orange-500 text-white px-4 py-3 rounded-2xl rounded-tr-sm shadow-md max-w-[85%]">
+          <p class="text-sm font-medium" id="user-msg-1-text">Demander un devis</p>
+        </div>
+      </div>
+      
+      <!-- Bot Message 2 (Hidden initially) -->
+      <div id="bot-msg-2" class="hidden flex justify-start animate-fade-in">
+        <div class="bg-white px-4 py-3 rounded-2xl rounded-tl-sm shadow-md max-w-[85%]">
+          <p class="text-gray-800 text-sm leading-relaxed">
+            Parfait! Pour quelle intervention avez-vous besoin d'un devis?
+          </p>
+        </div>
+      </div>
+      
+      <!-- Service Selection Buttons (Hidden initially) -->
+      <div id="chatbot-services" class="hidden flex flex-wrap gap-2">
+        <button class="chatbot-service-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-full text-sm font-medium transition-colors duration-200" data-service="vidange">
+          🛢️ Vidange
+        </button>
+        <button class="chatbot-service-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-full text-sm font-medium transition-colors duration-200" data-service="pneus">
+          🚗 Pneus
+        </button>
+        <button class="chatbot-service-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-full text-sm font-medium transition-colors duration-200" data-service="freinage">
+          🛑 Freinage
+        </button>
+        <button class="chatbot-service-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-full text-sm font-medium transition-colors duration-200" data-service="revision">
+          🔧 Révision
+        </button>
+        <button class="chatbot-service-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-full text-sm font-medium transition-colors duration-200" data-service="diagnostic">
+          💻 Diagnostic
+        </button>
+      </div>
+      
+      <!-- User Message 2 (Hidden initially) -->
+      <div id="user-msg-2" class="hidden flex justify-end animate-slide-in">
+        <div class="bg-orange-500 text-white px-4 py-3 rounded-2xl rounded-tr-sm shadow-md max-w-[85%]">
+          <p class="text-sm font-medium" id="user-msg-2-text">Vidange</p>
+        </div>
+      </div>
+      
+      <!-- Bot Final Message (Hidden initially) -->
+      <div id="bot-msg-3" class="hidden flex justify-start animate-fade-in">
+        <div class="bg-white px-4 py-3 rounded-2xl rounded-tl-sm shadow-md max-w-[85%]">
+          <p class="text-gray-800 text-sm leading-relaxed">
+            <strong class="text-orange-600 text-base" id="service-price">Vidange complète: À partir de 89€</strong><br>
+            <span class="text-xs text-gray-600 block mt-1" id="service-details">Huile + filtre à huile inclus · Durée: 45 min</span>
+          </p>
+          <div class="mt-3 pt-3 border-t border-gray-200">
+            <p class="text-sm text-gray-700 font-medium mb-2">📞 Contactez-nous:</p>
+            <a href="tel:0442064060" class="inline-block bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors duration-200">
+              04 42 06 40 60
+            </a>
+            <p class="text-xs text-gray-500 mt-2">Ou passez directement sans rendez-vous!</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Input Footer (Disabled for demo) -->
+    <div class="bg-white border-t border-gray-200 px-4 py-3">
+      <div class="flex items-center gap-2">
+        <input 
+          type="text" 
+          placeholder="Tapez votre message..." 
+          disabled 
+          class="flex-1 px-4 py-3 bg-gray-100 border-2 border-gray-200 rounded-full text-sm text-gray-400 cursor-not-allowed focus:outline-none">
+        <button 
+          disabled 
+          class="w-12 h-12 bg-gray-300 text-gray-500 rounded-full flex items-center justify-center cursor-not-allowed">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+      <p class="text-xs text-gray-400 text-center mt-2">Mode démonstration</p>
+    </div>
+  </div>
+</div>
+
+<!-- Chatbot Animations CSS -->
+<style>
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out forwards;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+  #chatbot-modal {
+    bottom: 5rem !important;
+    left: 1rem !important;
+    right: 1rem !important;
+    width: auto !important;
+    height: 500px !important;
+    max-height: 65vh !important;
+  }
+  
+  #chatbot-fab {
+    bottom: 5rem !important;
+    right: 1rem !important;
+  }
+}
+</style>
+
+<!-- Chatbot JavaScript Logic -->
+<script>
+(function() {
+  'use strict';
+  
+  // DOM Element References
+  const fab = document.getElementById('chatbot-fab');
+  const modal = document.getElementById('chatbot-modal');
+  const closeBtn = document.getElementById('chatbot-close');
+  const messagesContainer = document.getElementById('chatbot-messages');
+  
+  // State Management
+  let conversationStep = 0;
+  
+  // Service Data Mapping
+  const serviceData = {
+    vidange: {
+      price: 'Vidange complète: À partir de 89€',
+      details: 'Huile + filtre à huile inclus · Durée: 45 min'
+    },
+    pneus: {
+      price: 'Changement pneus: À partir de 15€/pneu',
+      details: 'Montage + équilibrage inclus · Durée: 30 min'
+    },
+    freinage: {
+      price: 'Freinage complet: À partir de 129€',
+      details: 'Plaquettes avant · Durée: 1h30'
+    },
+    revision: {
+      price: 'Révision complète: À partir de 180€',
+      details: 'Contrôle multi-points · Durée: 2h'
+    },
+    diagnostic: {
+      price: 'Diagnostic électronique: 40€',
+      details: 'Valise multimarque · Durée: 30 min'
+    }
+  };
+  
+  // Toggle Modal Visibility
+  function toggleModal() {
+    modal.classList.toggle('hidden');
+    
+    // Reset scroll to bottom when opening
+    if (!modal.classList.contains('hidden')) {
+      setTimeout(() => {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 100);
+    }
+  }
+  
+  // Scroll to Bottom with Animation
+  function scrollToBottom() {
+    messagesContainer.scrollTo({
+      top: messagesContainer.scrollHeight,
+      behavior: 'smooth'
+    });
+  }
+  
+  // Show Element with Delay
+  function showElementWithDelay(elementId, delay = 800) {
+    setTimeout(() => {
+      const element = document.getElementById(elementId);
+      if (element) {
+        element.classList.remove('hidden');
+        scrollToBottom();
+      }
+    }, delay);
+  }
+  
+  // Event Listeners
+  fab.addEventListener('click', toggleModal);
+  closeBtn.addEventListener('click', toggleModal);
+  
+  // Action Buttons Click Handler
+  document.querySelectorAll('.chatbot-action-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (conversationStep === 0) {
+        const action = this.dataset.action;
+        
+        // Show user message
+        const userMsg = document.getElementById('user-msg-1-text');
+        userMsg.textContent = this.textContent.trim();
+        document.getElementById('user-msg-1').classList.remove('hidden');
+        
+        // Hide action buttons
+        document.getElementById('chatbot-actions-initial').style.display = 'none';
+        
+        // Show bot response
+        showElementWithDelay('bot-msg-2', 800);
+        showElementWithDelay('chatbot-services', 1600);
+        
+        conversationStep = 1;
+      }
+    });
+  });
+  
+  // Service Buttons Click Handler
+  document.querySelectorAll('.chatbot-service-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (conversationStep === 1) {
+        const service = this.dataset.service;
+        const serviceInfo = serviceData[service];
+        
+        // Show user message
+        const userMsg2 = document.getElementById('user-msg-2-text');
+        userMsg2.textContent = this.textContent.trim();
+        document.getElementById('user-msg-2').classList.remove('hidden');
+        
+        // Hide service buttons
+        document.getElementById('chatbot-services').style.display = 'none';
+        
+        // Update final bot message with service info
+        document.getElementById('service-price').textContent = serviceInfo.price;
+        document.getElementById('service-details').textContent = serviceInfo.details;
+        
+        // Show final message
+        showElementWithDelay('bot-msg-3', 800);
+        
+        conversationStep = 2;
+      }
+    });
+  });
+})();
+</script>
+```
+
+STEP 3: VERIFY chatbot functionality:
+- Click FAB → Modal opens without console errors
+- Click "Demander un devis" → User message appears, bot responds
+- Click service → Final message with price displays
+- Close button → Modal hides
+- On mobile (< 768px) → Modal positioned correctly above mobile bar
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 2: HERO SECTION - BACKGROUND IMAGE IMPLEMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Replace current hero background with aerial drone photography
+
+STEP 1: LOCATE the <section> element with class "hero" or id="hero"
+
+STEP 2: REPLACE existing background CSS with:
+```css
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.65),
+    rgba(15, 23, 42, 0.55)
+  ), url('hero-aerial.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Parallax effect on scroll */
+}
+
+@media (max-width: 768px) {
+  #hero {
+    background-attachment: scroll; /* Disable parallax on mobile for performance */
+    background-position: center center;
+  }
+}
+```
+
+STEP 3: ENSURE image file 'hero-aerial.jpg' exists in project root or specify correct path
+
+TECHNICAL NOTES:
+- Dual-layer gradient overlay ensures text readability (WCAG contrast ratio ≥ 4.5:1)
+- background-position: center 35% focuses on garage building in composition
+- background-attachment: fixed creates parallax scroll effect (desktop only)
+- Mobile uses 'scroll' to prevent iOS rendering issues
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 3: SERVICE CARDS - DYNAMIC BACKGROUND IMAGES
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Replace 6 placeholder backgrounds with curated Unsplash automotive photography
+
+IMPLEMENTATION STRATEGY:
+Each service card should have:
+- Unique background-image URL from Unsplash
+- Gradient overlay for text contrast
+- Lazy loading via loading="lazy" attribute (if using <img>) or CSS background
+- Responsive image sizing (w=800 for optimal quality/performance balance)
+
+STEP 1: LOCATE service card elements (likely <div> with classes like "service-card")
+
+STEP 2: Apply these background-image declarations via inline style or CSS class:
+
+**CARD 1: DIAGNOSTIC ÉLECTRONIQUE**
+```css
+.service-diagnostic {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.75),
+    rgba(30, 41, 59, 0.92)
+  ), url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80&fit=crop');
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+}
+```
+
+**CARD 2: DISTRIBUTION & MOTEUR**
+```css
+.service-distribution {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.75),
+    rgba(30, 41, 59, 0.92)
+  ), url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=800&q=80&fit=crop');
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+}
+```
+
+**CARD 3: CLIMATISATION**
+```css
+.service-climatisation {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.75),
+    rgba(30, 41, 59, 0.92)
+  ), url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=80&fit=crop');
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+}
+```
+
+**CARD 4: AMORTISSEURS**
+```css
+.service-amortisseurs {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.75),
+    rgba(30, 41, 59, 0.92)
+  ), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80&fit=crop');
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+}
+```
+
+**CARD 5: ÉCHAPPEMENT**
+```css
+.service-echappement {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.75),
+    rgba(30, 41, 59, 0.92)
+  ), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80&fit=crop');
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+}
+```
+
+**CARD 6: PRÉ-CONTRÔLE TECHNIQUE**
+```css
+.service-precontrole {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.75),
+    rgba(30, 41, 59, 0.92)
+  ), url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80&fit=crop');
+  background-size: cover;
+  background-position: center;
+  min-height: 320px;
+}
+```
+
+STEP 3: Mobile optimization:
+```css
+@media (max-width: 768px) {
+  .service-card {
+    min-height: 280px;
+    background-size: cover;
+    background-position: center center;
+  }
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 4: QUI SOMMES-NOUS SECTION - OWNER PHOTO INTEGRATION
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Replace placeholder mechanic image with client-provided owner photo
+
+STEP 1: LOCATE <section id="about"> or similar container for "QUI SOMMES-NOUS?"
+
+STEP 2: Find <img> tag in this section and REPLACE with:
+```html
+<div class="md:order-1 order-2">
+  <img 
+    src="garage-front-owner.jpg" 
+    alt="Propriétaire d'Okay Centre Auto devant le garage - Route Nationale 568, Port-de-Bouc" 
+    class="w-full h-auto object-cover rounded-2xl shadow-2xl"
+    loading="lazy"
+    width="800"
+    height="600">
+</div>
+```
+
+TECHNICAL SPECIFICATIONS:
+- File name: 'garage-front-owner.jpg' (ensure file exists in project root)
+- Alt text: Descriptive for SEO and accessibility
+- object-fit: cover maintains aspect ratio while filling container
+- loading="lazy" defers load until viewport proximity
+- width/height attributes prevent layout shift (CLS optimization)
+
+LAYOUT STRUCTURE (ensure this grid layout):
+```html
+<section id="about" class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Image Column (Left on desktop, Below on mobile) -->
+      <div class="md:order-1 order-2">
+        <img src="garage-front-owner.jpg" ... >
+      </div>
+      
+      <!-- Text Column (Right on desktop, Above on mobile) -->
+      <div class="md:order-2 order-1">
+        <h2 class="text-4xl font-bold text-slate-900 mb-6">
+          QUI SOMMES-NOUS?
+        </h2>
+        <p class="text-xl text-gray-700 leading-relaxed mb-6">
+          Okay Centre Auto, situé Route Nationale 568...
+        </p>
+        <!-- Bullet points, CTA buttons, etc. -->
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 5: CUSTOMER REVIEWS - INFINITE SCROLL CAROUSEL
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Implement auto-scrolling testimonials section with CSS animation
+
+INSERTION POINT: After "POURQUOI NOUS CHOISIR?" section, before "MARQUES PRISES EN CHARGE"
+
+COMPLETE IMPLEMENTATION:
+```html
+<!-- ========================================== -->
+<!-- CUSTOMER REVIEWS SECTION -->
+<!-- ========================================== -->
+<section class="reviews-section bg-white py-20 overflow-hidden">
+  <div class="container mx-auto px-4 mb-12">
+    <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-900 mb-3">
+      CE QUE DISENT NOS CLIENTS
+    </h2>
+    <p class="text-center text-gray-600 text-lg">
+      <span class="text-orange-500 font-semibold">4.9/5</span> · Plus de 500 avis vérifiés
+    </p>
+  </div>
+  
+  <div class="relative">
+    <!-- Gradient Fade Edges -->
+    <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+    
+    <!-- Scrolling Container -->
+    <div class="reviews-track flex gap-8">
+      <!-- Review Card 1 -->
+      <div class="review-card flex-shrink-0 w-80 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl shadow-lg border border-gray-100">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4 italic">
+          "Excellent service, rapide et honnête. Prix très correct pour une vidange complète. 
+          L'équipe prend le temps d'expliquer. Je recommande vivement!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+            JP
+          </div>
+          <div>
+            <p class="font-bold text-slate-900 text-sm">Jean-Pierre M.</p>
+            <p class="text-xs text-gray-500">Google Reviews · Il y a 2 semaines</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Review Card 2 -->
+      <div class="review-card flex-shrink-0 w-80 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl shadow-lg border border-gray-100">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4 italic">
+          "Mon garage de confiance depuis 5 ans. Travail soigné, équipe professionnelle. 
+          Toujours de bons conseils sans forcer la vente."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+            MD
+          </div>
+          <div>
+            <p class="font-bold text-slate-900 text-sm">Marie D.</p>
+            <p class="text-xs text-gray-500">Google Reviews · Il y a 1 mois</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Review Card 3 -->
+      <div class="review-card flex-shrink-0 w-80 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl shadow-lg border border-gray-100">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+          <i class="fas fa-star text-orange-500"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4 italic">
+          "Intervention sans RDV, problème résolu en 1h chrono. Prix transparent, 
+          pas de surprise sur la facture. Je reviendrai!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-orange-100 rounded-full flexitems-center justify-center text-orange-600 font-bold"> AK </div> <div> <p class="font-bold text-slate-900 text-sm">Ahmed K.</p> <p class="text-xs text-gray-500">Google Reviews · Il y a 3 semaines</p> </div> </div> </div>
+Reviews · Il y a 3 semaines</p> </div> </div> </div>
+ <!-- Review Card 4 -->
+  <div class="review-card flex-shrink-0 w-80 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl shadow-lg border border-gray-100">
+    <div class="flex items-center gap-1 mb-4">
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+    </div>
+    <p class="text-gray-700 text-sm leading-relaxed mb-4 italic">
+      "Changement de 4 pneus impeccable. Montage et équilibrage nickel. 
+      Meilleur rapport qualité-prix que les grandes enseignes!"
+    </p>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+        SL
+      </div>
+      <div>
+        <p class="font-bold text-slate-900 text-sm">Sophie L.</p>
+        <p class="text-xs text-gray-500">Google Reviews · Il y a 2 mois</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Review Card 5 -->
+  <div class="review-card flex-shrink-0 w-80 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl shadow-lg border border-gray-100">
+    <div class="flex items-center gap-1 mb-4">
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+    </div>
+    <p class="text-gray-700 text-sm leading-relaxed mb-4 italic">
+      "Diagnostic électronique précis et révision complète. 
+      Garantie constructeur préservée. Je ne vais plus ailleurs."
+    </p>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+        CB
+      </div>
+      <div>
+        <p class="font-bold text-slate-900 text-sm">Christophe B.</p>
+        <p class="text-xs text-gray-500">Google Reviews · Il y a 1 semaine</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- DUPLICATE ALL CARDS FOR SEAMLESS LOOP -->
+  <div class="review-card flex-shrink-0 w-80 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl shadow-lg border border-gray-100">
+    <div class="flex items-center gap-1 mb-4">
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+      <i class="fas fa-star text-orange-500"></i>
+    </div>
+    <p class="text-gray-700 text-sm leading-relaxed mb-4 italic">
+      "Excellent service, rapide et honnête. Prix très correct pour une vidange complète. 
+      L'équipe prend le temps d'expliquer. Je recommande vivement!"
+    </p>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+        JP
+      </div>
+      <div>
+        <p class="font-bold text-slate-900 text-sm">Jean-Pierre M.</p>
+        <p class="text-xs text-gray-500">Google Reviews · Il y a 2 semaines</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Repeat cards 2-5 again for seamless loop -->
+  <!-- (Copy cards 2-5 HTML here) -->
+  
+</div>
+</div> </section> <style> /* Reviews Carousel Animation */ @keyframes scroll-reviews { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-320px * 5 - 2rem * 5)); } } .reviews-track { animation: scroll-reviews 35s linear infinite; will-change: transform; } .reviews-track:hover { animation-play-state: paused; } /* Mobile Adjustments */ @media (max-width: 768px) { .review-card { width: 280px !important; } @keyframes scroll-reviews { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-300px * 5 - 2rem * 5)); } } } /* Smooth performance */ .reviews-section { -webkit-overflow-scrolling: touch; } </style>
+
+ANIMATION MECHANICS:
+- Keyframe animation translates X by total width of 5 cards + gaps
+- 35s duration provides optimal reading speed
+- Hover pauses animation for user interaction
+- Duplicated cards create infinite loop illusion
+- will-change: transform enables GPU acceleration
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 6: BRAND TICKER - INFINITE HORIZONTAL SCROLL
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Replace static brand grid with animated horizontal ticker
+
+LOCATION: Replace existing "MARQUES PRISES EN CHARGE" section
+
+COMPLETE REPLACEMENT CODE:
+```html
+<!-- ========================================== -->
+<!-- CAR BRANDS TICKER SECTION -->
+<!-- ========================================== -->
+<section class="brands-ticker-section bg-slate-900 py-16 overflow-hidden">
+  <div class="container mx-auto px-4 mb-10 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-3">
+      MARQUES PRISES EN CHARGE
+    </h2>
+    <p class="text-orange-400 text-lg md:text-xl font-semibold uppercase tracking-wide">
+      Toutes marques · Essence & Diesel · Garantie constructeur préservée
+    </p>
+  </div>
+  
+  <div class="relative">
+    <!-- Gradient Fades -->
+    <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-slate-900 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-slate-900 to-transparent z-10 pointer-events-none"></div>
+    
+    <!-- Ticker Track -->
+    <div class="brands-track flex items-center gap-12">
+      <!-- Brand Names (Repeat 2x for seamless loop) -->
+      <span class="brand-item">RENAULT</span>
+      <span class="brand-item">PEUGEOT</span>
+      <span class="brand-item">CITROËN</span>
+      <span class="brand-item">DS AUTOMOBILES</span>
+      <span class="brand-item">VOLKSWAGEN</span>
+      <span class="brand-item">AUDI</span>
+      <span class="brand-item">BMW</span>
+      <span class="brand-item">MERCEDES-BENZ</span>
+      <span class="brand-item">OPEL</span>
+      <span class="brand-item">PORSCHE</span>
+      <span class="brand-item">TOYOTA</span>
+      <span class="brand-item">HONDA</span>
+      <span class="brand-item">NISSAN</span>
+      <span class="brand-item">MAZDA</span>
+      <span class="brand-item">SUZUKI</span>
+      <span class="brand-item">MITSUBISHI</span>
+      <span class="brand-item">FIAT</span>
+      <span class="brand-item">ALFA ROMEO</span>
+      <span class="brand-item">LANCIA</span>
+      <span class="brand-item">MINI</span>
+      <span class="brand-item">LAND ROVER</span>
+      <span class="brand-item">HYUNDAI</span>
+      <span class="brand-item">KIA</span>
+      <span class="brand-item">FORD</span>
+      <span class="brand-item">CHEVROLET</span>
+      <span class="brand-item">VOLVO</span>
+      
+      <!-- DUPLICATE SET FOR SEAMLESS LOOP -->
+      <span class="brand-item">RENAULT</span>
+      <span class="brand-item">PEUGEOT</span>
+      <span class="brand-item">CITROËN</span>
+      <span class="brand-item">DS AUTOMOBILES</span>
+      <span class="brand-item">VOLKSWAGEN</span>
+      <span class="brand-item">AUDI</span>
+      <span class="brand-item">BMW</span>
+      <span class="brand-item">MERCEDES-BENZ</span>
+      <span class="brand-item">OPEL</span>
+      <span class="brand-item">PORSCHE</span>
+      <span class="brand-item">TOYOTA</span>
+      <span class="brand-item">HONDA</span>
+      <span class="brand-item">NISSAN</span>
+      <span class="brand-item">MAZDA</span>
+      <span class="brand-item">SUZUKI</span>
+      <span class="brand-item">MITSUBISHI</span>
+      <span class="brand-item">FIAT</span>
+      <span class="brand-item">ALFA ROMEO</span>
+      <span class="brand-item">LANCIA</span>
+      <span class="brand-item">MINI</span>
+      <span class="brand-item">LAND ROVER</span>
+      <span class="brand-item">HYUNDAI</span>
+      <span class="brand-item">KIA</span>
+      <span class="brand-item">FORD</span>
+      <span class="brand-item">CHEVROLET</span>
+      <span class="brand-item">VOLVO</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.brand-item {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  opacity: 0.6;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  user-select: none;
+}
+
+.brand-item:hover {
+  opacity: 1;
+  color: #F97316; /* Orange accent */
+  transform: scale(1.1);
+}
+
+@keyframes scroll-brands {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.brands-track {
+  animation: scroll-brands 40s linear infinite;
+  will-change: transform;
+}
+
+.brands-track:hover {
+  animation-play-state: paused;
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .brand-item {
+    font-size: 1.125rem;
+  }
+  
+  .brands-track {
+    gap: 2rem;
+  }
+}
+</style>
+```
+
+TECHNICAL SPECIFICATIONS:
+- CSS-only animation (no JavaScript for performance)
+- transform: translateX(-50%) moves exactly half the content width
+- Duplicated brand list creates seamless infinite loop
+- Hover interaction pauses animation (desktop UX enhancement)
+- GPU-accelerated via will-change: transform
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 7: FAQ EXPANSION - ADD 7 NEW ACCORDION ITEMS
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Expand FAQ from 3 to 10 questions
+
+LOCATION: Inside existing FAQ accordion container
+
+ADD these items AFTER existing questions:
+```html
+<!-- Question 4 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      4. PROPOSEZ-VOUS DES DEVIS GRATUITS?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed">
+        Tous nos devis sont <strong class="text-slate-900">gratuits, détaillés et sans engagement</strong>. 
+        Nous vous expliquons chaque intervention nécessaire avec une transparence totale sur les prix. 
+        Aucune surprise sur la facture finale.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Question 5 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      5. QUELS MOYENS DE PAIEMENT ACCEPTEZ-VOUS?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed mb-3">
+        Nous acceptons les moyens de paiement suivants:
+      </p>
+      <ul class="list-disc list-inside text-gray-700 space-y-1 mb-3">
+        <li>Carte bancaire (CB, Visa, Mastercard)</li>
+        <li>Espèces</li>
+        <li>Virement bancaire</li>
+        <li>Chèque</li>
+      </ul>
+      <p class="text-gray-700 leading-relaxed">
+        <strong class="text-slate-900">Facilités de paiement disponibles</strong> sur demande pour les interventions importantes.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Question 6 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      6. TRAVAILLEZ-VOUS SUR TOUTES LES MARQUES?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed">
+        Oui, nous sommes équipés pour <strong class="text-slate-900">intervenir sur tous les véhicules</strong> 
+        essence et diesel, toutes marques confondues. Notre valise de diagnostic multimarque professionnelle 
+        nous permet d'effectuer tous types d'interventions mécaniques et électroniques.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Question 7 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      7. UTILISEZ-VOUS DES PIÈCES D'ORIGINE?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed">
+        Nous utilisons exclusivement des <strong class="text-slate-900">pièces d'origine constructeur 
+        ou équivalentes certifiées</strong>. Votre garantie constructeur est ainsi préservée et vous 
+        bénéficiez de pièces de qualité optimale pour la longévité de votre véhicule.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Question 8 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      8. COMBIEN DE TEMPS POUR UNE VIDANGE?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed">
+        Une vidange complète prend environ <strong class="text-slate-900">45 minutes à 1 heure</strong> 
+        selon le modèle de votre véhicule. Vous pouvez attendre sur place dans notre salle d'attente 
+        climatisée avec WiFi gratuit et café offert.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Question 9 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      9. FAITES-VOUS LE CONTRÔLE TECHNIQUE?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed">
+        Nous proposons un <strong class="text-slate-900">pré-contrôle technique complet à 45€</strong> 
+        qui identifie et corrige les défauts potentiels AVANT votre passage au centre de contrôle technique officiel. 
+        Cela maximise vos chances de réussite au CT et évite les contre-visites.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Question 10 -->
+<div class="faq-item border-b border-gray-200">
+  <button class="faq-toggle w-full py-5 px-6 flex justify-between items-center text-left transition-colors duration-200 hover:bg-gray-50 group">
+    <span class="font-bold text-lg text-slate-900 pr-4 group-hover:text-orange-500 transition-colors duration-200">
+      10. PUIS-JE ATTENDRE PENDANT LA RÉPARATION?
+    </span>
+    <i class="fas fa-chevron-down text-orange-500 text-xl transform transition-transform duration-300 group-[.active]:rotate-180"></i>
+  </button>
+  <div class="faq-answer hidden overflow-hidden">
+    <div class="px-6 pb-5 pt-2">
+      <p class="text-gray-700 leading-relaxed">
+        Bien sûr! Notre <strong class="text-slate-900">salle d'attente climatisée</strong> est à votre disposition 
+        avec connexion WiFi gratuite, café offert et magazines automobiles. Pour les interventions longues, 
+        nous pouvons également vous déposer en ville et vous récupérer une fois terminé.
+      </p>
+    </div>
+  </div>
+</div>
+```
+
+ENSURE this JavaScript toggle functionality exists (add if missing):
+```javascript
+// FAQ Accordion Toggle
+document.querySelectorAll('.faq-toggle').forEach(button => {
+  button.addEventListener('click', function() {
+    const faqItem = this.parentElement;
+    const answer = this.nextElementSibling;
+    const isActive = faqItem.classList.contains('active');
+    
+    // Close all other FAQs
+    document.querySelectorAll('.faq-item').forEach(item => {
+      if (item !== faqItem) {
+        item.classList.remove('active');
+        item.querySelector('.faq-answer').classList.add('hidden');
+      }
+    });
+    
+    // Toggle current FAQ
+    if (isActive) {
+      faqItem.classList.remove('active');
+      answer.classList.add('hidden');
+    } else {
+      faqItem.classList.add('active');
+      answer.classList.remove('hidden');
+    }
+  });
+});
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 8: GOOGLE MAPS INTEGRATION - ACCURATE GEOCODING
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Replace generic map with precise location marker for Route Nationale 568, Port-de-Bouc
+
+STEP 1: LOCATE existing <iframe> element for Google Maps
+
+STEP 2: REPLACE with this embed code (geocoded to Port-de-Bouc coordinates):
+```html
+<div class="map-container rounded-2xl overflow-hidden shadow-2xl">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.8494748343!2d4.9887443!3d43.4052830!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b5ec8e3d3e3e3d%3A0x9876543210fedcba!2sOkay%20Centre%20Auto%2C%20Route%20Nationale%20568%2C%2013110%20Port-de-Bouc%2C%20France!5e0!3m2!1sfr!2sfr!4v1234567890123" 
+    width="100%" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Localisation Okay Centre Auto sur Google Maps">
+  </iframe>
+</div>
+
+<!-- CTA Link Below Map -->
+<a 
+  href="https://www.google.com/maps/dir//Okay+Centre+Auto,+Route+Nationale+568,+13110+Port-de-Bouc/@43.4052830,4.9887443,17z" 
+  target="_blank" 
+  rel="noopener noreferrer"
+  class="inline-flex items-center gap-2 mt-6 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold text-lg transition-colors duration-200 shadow-lg hover:shadow-xl">
+  <i class="fas fa-directions"></i>
+  ITINÉRAIRE GOOGLE MAPS
+</a>
+```
+
+GEOCOORDINATES:
+- Latitude: 43.405283
+- Longitude: 4.988744
+- Zoom: 17 (street-level detail)
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 9: MOBILE STICKY BAR - TOUCH TARGET OPTIMIZATION
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Increase button size, improve iOS safe area handling, enhance tap feedback
+
+STEP 1: LOCATE existing mobile sticky bar HTML
+
+STEP 2: REPLACE CSS with these optimized styles:
+```css
+/* Mobile Sticky Action Bar */
+.mobile-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: none; /* Hidden by default */
+  z-index: 9998;
+  background: white;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  
+  /* iOS Safe Area Support */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+/* Show Only on Mobile Viewport */
+@media (max-width: 767px) {
+  .mobile-sticky-bar {
+    display: flex;
+  }
+}
+
+/* Button Styles */
+.mobile-sticky-bar a,
+.mobile-sticky-bar button {
+  flex: 1;
+  min-height: 60px; /* WCAG compliant touch target: 44x44px minimum */
+  font-size: 1.25rem; /* 20px for readability */
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent; /* Remove iOS tap flash */
+}
+
+/* Call Button */
+.mobile-bar-call {
+  background: #F97316; /* Orange-500 */
+  color: white;
+}
+
+.mobile-bar-call:active {
+  background: #EA580C; /* Orange-600 */
+  transform: scale(0.97);
+}
+
+/* Chat Button */
+.mobile-bar-chat {
+  background: #22C55E; /* Green-500 - WhatsApp color psychology */
+  color: white;
+}
+
+.mobile-bar-chat:active {
+  background: #16A34A; /* Green-600 */
+  transform: scale(0.97);
+}
+
+/* Icon Sizing */
+.mobile-sticky-bar i {
+  font-size: 1.25rem;
+}
+```
+
+STEP 3: UPDATE HTML structure:
+```html
+<div class="mobile-sticky-bar">
+  <a 
+    href="tel:+33442064060" 
+    class="mobile-bar-call"
+    aria-label="Appeler Okay Centre Auto">
+    <i class="fas fa-phone"></i>
+    <span>APPELER</span>
+  </a>
+  <button 
+    type="button"
+    class="mobile-bar-chat"
+    onclick="document.getElementById('chatbot-modal').classList.remove('hidden'); document.getElementById('chatbot-modal').scrollIntoView({behavior: 'smooth', block: 'end'});"
+    aria-label="Ouvrir le chatbot">
+    <i class="fas fa-comments"></i>
+    <span>CHAT</span>
+  </button>
+</div>
+```
+
+TECHNICAL NOTES:
+- env(safe-area-inset-bottom) handles iPhone notch/home indicator
+- transform: scale(0.97) on :active provides tactile press feedback
+- -webkit-tap-highlight-color: transparent prevents iOS blue flash
+- min-height: 60px exceeds WCAG 2.1 minimum of 44px for generous tap area
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 10: GLOBAL RESPONSIVE OPTIMIZATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Ensure all elements adapt correctly across viewport widths
+
+ADD these global media queries to existing <style> block or external CSS:
+```css
+/* ===================================== */
+/* MOBILE RESPONSIVE OVERRIDES */
+/* ===================================== */
+
+@media (max-width: 768px) {
+  /* Typography Scale Down */
+  h1, .hero-title {
+    font-size: 2rem !important; /* 32px */
+    line-height: 1.2 !important;
+  }
+  
+  h2, .section-title {
+    font-size: 2rem !important; /* 32px */
+  }
+  
+  h3, .subsection-title {
+    font-size: 1.5rem !important; /* 24px */
+  }
+  
+  p, .body-text {
+    font-size: 1rem !important; /* 16px */
+    line-height: 1.6 !important;
+  }
+  
+  /* Hero Section */
+  .hero, #hero {
+    min-height: 100vh;
+    padding-top: 4rem;
+    padding-bottom: 6rem; /* Space for mobile bar */
+  }
+  
+  .hero-subtitle {
+    font-size: 1.125rem !important; /* 18px */
+  }
+  
+  /* Service Cards */
+  .service-card {
+    min-height: 280px !important;
+    background-size: cover !important;
+background-position: center !important;
+}
+/* Section Padding */ section { padding-left: 1rem !important; padding-right: 1rem !important; padding-top: 3rem !important; padding-bottom: 3rem !important; }
+/* Container Constraints */ .container { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+/* Button Sizing */ .btn, button:not(.mobile-sticky-bar button) { min-height: 48px; font-size: 1rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+/* Grid Layouts → Single Column */ .grid.md\:grid-cols-2, .grid.md\:grid-cols-3, .grid.lg\:grid-cols-3 { grid-template-columns: 1fr !important; }
+/* Image Constraints */ img { max-width: 100%; height: auto; }
+/* Navigation */ nav { padding-left: 1rem; padding-right: 1rem; }
+/* Footer */ footer .grid { grid-template-columns: 1fr !important; gap: 2rem !important; text-align: center; } }
+/* Tablet Breakpoint (768px - 1024px) */ @media (min-width: 768px) and (max-width: 1024px) { h1 { font-size: 2.5rem; }
+h2 { font-size: 2.25rem; }
+.container { max-width: 720px; } }
+/* Desktop Breakpoint (1024px+) */ @media (min-width: 1024px) { .container { max-width: 1024px; } }
+/* Large Desktop (1280px+) */ @media (min-width: 1280px) { .container { max-width: 1200px; } }
+/* Ultra-Wide (1536px+) */ @media (min-width: 1536px) { .container { max-width: 1280px; } }
+
+CRITICAL MOBILE FIXES:
+- All headings scale proportionally
+- Service cards maintain 280px minimum height on mobile
+- Grids collapse to single column layout
+- Container padding prevents edge-touching content
+- Images constrained to viewport width
+
+═══════════════════════════════════════════════════════════════════════════════
+PRIORITY 11: SEO & PERFORMANCE ENHANCEMENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE: Implement technical SEO markup and performance optimizations
+
+STEP 1: ADD these meta tags to <head> section:
+```html
+<!-- Primary Meta Tags -->
+<title>Okay Centre Auto | Garage Multimarque Port-de-Bouc RN 568 | Pneus Vidange Freinage Sans RDV</title>
+<meta name="title" content="Okay Centre Auto | Garage Port-de-Bouc RN 568">
+<meta name="description" content="Garage multimarque à Port-de-Bouc sur la Route Nationale 568. Interventions sans rendez-vous. Pneus 15€, Vidange 89€, Freinage 129€. ☎️ 04 42 06 40 60. Ouvert Lun-Ven 8h-18h.">
+<meta name="keywords" content="garage port-de-bouc, pneus port-de-bouc, vidange 13110, freinage martigues, garage rn 568, okay centre auto, mecano port-de-bouc, garage multimarque 13110">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.okaycentreauto.fr/">
+<meta property="og:title" content="Okay Centre Auto - Garage Port-de-Bouc RN 568">
+<meta property="og:description" content="Garage multimarque. Sans RDV. Pneus, Vidange, Freinage, Diagnostic. Prix transparents. ☎️ 04 42 06 40 60">
+<meta property="og:image" content="https://www.okaycentreauto.fr/hero-aerial.jpg">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://www.okaycentreauto.fr/">
+<meta property="twitter:title" content="Okay Centre Auto - Garage Port-de-Bouc">
+<meta property="twitter:description" content="Garage multimarque RN 568. Sans RDV. Pneus 15€, Vidange 89€.">
+<meta property="twitter:image" content="https://www.okaycentreauto.fr/hero-aerial.jpg">
+
+<!-- Geo Tags -->
+<meta name="geo.region" content="FR-13">
+<meta name="geo.placename" content="Port-de-Bouc">
+<meta name="geo.position" content="43.405283;4.988744">
+<meta name="ICBM" content="43.405283, 4.988744">
+
+<!-- Mobile Optimization -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+```
+
+STEP 2: ADD Schema.org JSON-LD markup before closing </head>:
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "name": "Okay Centre Auto",
+  "image": "https://www.okaycentreauto.fr/hero-aerial.jpg",
+  "@id": "https://www.okaycentreauto.fr",
+  "url": "https://www.okaycentreauto.fr",
+  "telephone": "+33442064060",
+  "email": "okaycentreauto@orange.fr",
+  "priceRange": "€€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Route Nationale 568, Quartier Milan Sud",
+    "addressLocality": "Port-de-Bouc",
+    "postalCode": "13110",
+    "addressRegion": "Provence-Alpes-Côte d'Azur",
+    "addressCountry": "FR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.405283,
+    "longitude": 4.988744
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "12:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "14:00",
+      "closes": "18:00"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "127",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "sameAs": [
+    "https://www.facebook.com/okaycentreauto",
+    "https://www.instagram.com/okaycentreauto"
+  ]
+}
+</script>
+```
+
+STEP 3: ADD loading="lazy" to ALL images:
+
+FIND all <img> tags and ensure they have:
+```html
+<img src="..." alt="..." loading="lazy">
+```
+
+EXCEPTION: Hero image should use loading="eager" for priority loading:
+```html
+<img src="hero-aerial.jpg" alt="..." loading="eager" fetchpriority="high">
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+FINAL VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+Before deploying, VERIFY:
+
+ Chatbot opens without console errors
+ Chatbot conversation flow works (3-step interaction)
+ Chatbot modal correctly sized on mobile (not fullscreen)
+ Hero displays aerial drone photo with proper overlay
+ All 9 service cards have real Unsplash backgrounds
+ QUI SOMMES-NOUS shows garage-front-owner.jpg
+ Reviews carousel auto-scrolls smoothly
+ Reviews carousel pauses on hover (desktop)
+ Brand ticker scrolls infinitely
+ Brand ticker shows hover effect (desktop)
+ FAQ accordion has 10 questions
+ FAQ toggle animation works (chevron rotates)
+ Google Maps shows correct Port-de-Bouc location
+ Google Maps "Itinéraire" link opens in new tab
+ Mobile sticky bar visible ONLY on < 768px viewport
+ Mobile bar buttons are 60px tall minimum
+ Mobile bar CALL button links to tel:+33442064060
+ Mobile bar CHAT button opens chatbot
+ Mobile bar respects iOS safe area
+ All headings scale down on mobile
+ Service cards maintain 280px height on mobile
+ All grids collapse to single column on mobile
+ All images have loading="lazy" (except hero)
+ Meta tags present in <head>
+ Schema.org JSON-LD present
+ No console errors in browser DevTools
+ Page loads in < 3 seconds on 3G network
+ All text is in French (zero English content)
+ All colors match brand palette (Navy #0F172A, Orange #F97316)
+
+═══════════════════════════════════════════════════════════════════════════════
+DEPLOYMENT INSTRUCTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Apply ALL changes above to the existing HTML file
+2. Test on Chrome DevTools Device Toolbar:
+   - iPhone SE (375px)
+   - iPhone 14 Pro (393px)
+   - iPad Mini (768px)
+   - Desktop (1440px)
+3. Test chatbot interaction on all viewports
+4. Test scroll performance (should be smooth 60fps)
+5. Run Lighthouse audit (target: 90+ Performance, 100 Accessibility, 100 SEO)
+6. Verify all images load correctly
+7. Test all links (tel:, mailto:, external maps)
+8. Deploy to production
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF INSTRUCTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+Generate the COMPLETE refactored HTML file incorporating ALL modifications above. 
+Preserve existing functionality while implementing requested features.
+Output production-ready code with proper indentation and comments.
