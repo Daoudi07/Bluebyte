@@ -1,0 +1,63 @@
+Act as a Senior Frontend Architect & UI Designer.
+We are building the Official Website for "Centre Auto OKAY" (Port-de-Bouc).
+
+The previous version was too basic. I need a **HIGH-END, LONG-SCROLL LANDING PAGE** that converts visitors into customers.
+Use the attached `DESIGN_REFERENCE` as the visual benchmark for quality.
+
+### 🎨 VISUAL LANGUAGE (Based on Reference)
+- **Theme:** "Industrial Premium".
+- **Colors:** Dark Gunmetal (`#111827`) for heavy sections, Pure White (`#FFFFFF`) for content, Vibrant Orange (`#F97316`) for CTA.
+- **Typography:**
+  - Headings: `Montserrat` (Weight 800/900). Uppercase, Tight tracking.
+  - Body: `Inter` or `Manrope`. Readable, clean grey (`text-slate-600`).
+- **UI Components:**
+  - **Bento Grids:** Use CSS Grid for the services section (box layouts).
+  - **Glassmorphism:** Subtle blur on floating cards.
+  - **Sharp Corners:** Use `rounded-lg` (not full pill) for a masculine, technical feel.
+
+### 🏗️ ARCHITECTURE (Section by Section - Full Scroll)
+
+1. **HERO SECTION (Conversion Focus)**
+   - **Background:** Drone Video/Image with a linear-gradient overlay (Black to Transparent).
+   - **Content (Left Aligned):**
+     - Badge: "📍 GARAGE N°1 À PORT-DE-BOUC" (Orange bg, white text).
+     - H1: "L'EXPERTISE MÉCANIQUE\nDEPUIS 1999." (Huge, Bold).
+     - Sub: "Entretien • Pneus • Freinage. Sans rendez-vous."
+     - **Action Block:** 2 Buttons. [Primary: "PRENDRE RDV"] [Secondary: "📞 04 42 06 40 60"].
+
+2. **STATS & AUTHORITY BAR (Trust)**
+   - Black Strip. 4 Columns:
+   - [25 Ans d'Expérience] | [15k+ Clients] | [Pièces Garanties] | [Agrée Assurances].
+
+3. **SERVICES BENTO GRID (The Core)**
+   - Layout: A Masonry/Bento Grid (See Reference).
+   - **Big Card (Left):** "PNEUMATIQUES". Image of Tire. Text: "Stock permanent toutes marques. Montage offert*."
+   - **Medium Card (Top Right):** "VIDANGE". Image of Oil. Text: "Forfait Entretien 49€."
+   - **Medium Card (Bottom Right):** "DIAGNOSTIC". Image of Engine. Text: "Recherche de panne."
+
+4. **ABOUT SECTION (Storytelling)**
+   - Layout: Split Screen (50% Image / 50% Text).
+   - **Image:** High-quality photo of the workshop interior (Clean, Red Lifts).
+   - **Text:** "Plus qu'un garage, une institution."
+   - **Copy:** Explain that Centre Auto OKAY is independent, honest, and fast. "Ici, on ne change que ce qui est nécessaire."
+
+5. **REVIEWS CAROUSEL (Social Proof)**
+   - "Ce qu'ils disent de nous."
+   - 3 Review Cards (Google Style) with Star Rating components.
+
+6. **CTA BANNER (The Closer)**
+   - Full Orange Background.
+   - Text: "Un bruit suspect ? Un voyant allumé ?"
+   - Button (White): "PASSER AU GARAGE (SANS RDV)".
+
+7. **FOOTER (SEO Heavy)**
+   - Columns: Brand / Quick Links / Hours / Contact.
+   - Embedded Google Map (Full width bottom).
+
+### ⚡ TECH STACK SPECIFICATIONS
+- **Framework:** React + Vite (for speed).
+- **Styling:** Tailwind CSS (Use arbitrary values for precision, e.g., `h-[600px]`).
+- **Animations:** Framer Motion (Fade-in-up on scroll).
+- **SEO:** Semantic HTML5 (`<section>`, `<article>`, `<footer>`).
+
+**EXECUTE:** Write the `App.jsx` and `index.css` to build this exact structure. make it look EXPENSIVE.
