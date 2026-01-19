@@ -1,0 +1,57 @@
+Act as a Senior Full-Stack Developer & SEO Specialist.
+Build a COMPLETE, PRODUCTION-READY Landing Page for "Okay Centre Auto" (Port-de-Bouc).
+
+### 🎯 PROJECT GOAL
+Create a High-Performance "One-Page" website for a professional car mechanic.
+The site must be fully **RESPONSIVE** (Mobile-First approach) and optimized for **Local SEO**.
+
+### 🎨 DESIGN SYSTEM (Professional & Solid)
+- **Palette:** Navy Blue (#1E3A8A) [Trust], Racing Red (#DC2626) [Action], White/Grey [Cleanliness].
+- **Typography:** 'Montserrat' (Headings), 'Inter' (Body). French Language (Formal).
+- **Vibe:** "Bosch Car Service" style. Clean, industrial, reliable.
+
+### 📱 RESPONSIVENESS RULES
+- **Mobile:** Show a "Sticky Bottom Bar" with 2 buttons: [📞 Appeler] and [💬 Devis]. Stack all grids vertically.
+- **Tablet:** 2-column grids.
+- **Desktop:** 3-column grids, large hero video/image, sticky top header.
+- *Tech:* Use Tailwind CSS (`md:`, `lg:` classes) to handle this automatically.
+
+### 🏗️ SECTIONS STRUCTURE (Order)
+
+1. **HERO SECTION (The Hook)**
+   - Background: Uploaded Drone Photo (with dark overlay).
+   - Content: H1 "GARAGE MULTIMARQUES PORT-DE-BOUC". Sub: "Entretien & Mécanique. Garantie Constructeur Préservée."
+   - CTA: Red Button "PRENDRE RDV".
+
+2. **TRUST BADGES (The Reassurance)**
+   - Row of icons: "Garantie Constructeur Préservée", "Pièces d'Origine", "Devis Transparent".
+
+3. **SERVICES GRID (From uploaded image)**
+   - **PNEUS:** Icon + "Montage dès 15€".
+   - **VIDANGE:** Icon + "Forfait dès 49€".
+   - **MÉCANIQUE:** Icon + "Freinage, Distribution, Embrayage".
+
+4. **REVIEWS (Social Proof)**
+   - Title: "Ce que pensent nos clients".
+   - Component: 3 "Google Review" style cards with 5 Yellow Stars.
+   - Example text: "Service rapide et honnête.", "Prix corrects pour la région."
+
+5. **AI CHATBOT WIDGET (Lead Gen)**
+   - A floating widget in the bottom-right.
+   - **Logic:**
+     1. Bot: "Bonjour! Je suis l'assistant virtuel. Quel est le souci avec votre auto ?"
+     2. User types problem.
+     3. Bot: "Je vois. Pour ce type de problème sur [Modèle], il vaut mieux un diagnostic. Voulez-vous un RDV ?"
+   - *Tech:* Implement a simple JS chat interface that mimics this behavior.
+
+6. **FOOTER (Local SEO Power)**
+   - Address: "RN 568 - Quartier Milan Sud, 13110 Port-de-Bouc".
+   - Embedded Google Map.
+   - Opening Hours table.
+
+### 🚀 SEO & PERFORMANCE (Crucial)
+- **Meta Tags:** Title, Description ("Garage Port-de-Bouc...").
+- **JSON-LD:** Inject 'AutoRepair' Schema markup with address and opening hours.
+- **Speed:** Use lazy loading for images.
+
+**EXECUTE:** Write the complete `index.html` (single file if possible, or standard folder structure) including the CSS/JS for the Chatbot and Responsive menu.
