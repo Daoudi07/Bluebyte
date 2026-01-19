@@ -1,0 +1,165 @@
+Create a professional single-page website for "Okay Centre Auto" garage in Port-de-Bouc, France. The design MUST follow the EXACT style of the reference image I provided (dark automotive theme with RED accents).
+
+## CRITICAL DESIGN REQUIREMENTS:
+- **Color Scheme**: Dark background (#0a0a0a) with RED (#dc2626) as primary accent color
+- **Language**: 100% FRENCH (Français) - NO English text anywhere
+- **Typography**: Modern sans-serif, white text on dark background, minimum 18px base font
+- **Layout**: Single-page scroll with smooth animations
+- **Style**: Professional automotive, bold, high contrast
+
+## REQUIRED SECTIONS (in this exact order):
+
+### 1. HERO SECTION
+- Full-screen hero with dark overlay on background image
+- Main headline: "GARAGE MULTIMARQUES" (white, large)
+- Subheadline: "Expert Auto à Port-de-Bouc" (RED, bold)
+- Tagline: "Interventions rapides sans rendez-vous sur la RN 568"
+- Three feature badges with icons:
+  - "Sans Rendez-vous"
+  - "Pièces d'Origine Garanties"
+  - "Devis Gratuit"
+- Large RED call-to-action button: "PRENDRE RENDEZ-VOUS"
+- Background: Use automotive garage/workshop image from Unsplash
+
+### 2. NOS SERVICES
+- Section title: "NOS SERVICES" (white with RED underline accent)
+- Subtitle: "Toutes interventions mécaniques · Prix transparents · Qualité garantie"
+- 9 service cards in 3x3 grid layout
+- Each card: RED background (#dc2626), white text, icon, "En savoir plus" button
+- Services (in this exact order):
+  1. **Pneumatiques** - Montage et équilibrage · À partir de 65€
+  2. **Vidange & Révision** - Forfait complet · À partir de 89€
+  3. **Freinage** - Disques et plaquettes · À partir de 129€
+  4. **Diagnostic Électronique** - Valise multimarque professionnelle
+  5. **Distribution & Moteur** - Courroie, chaîne, entretien moteur
+  6. **Climatisation** - Recharge et réparation système AC
+  7. **Amortisseurs & Suspension** - Diagnostic et remplacement
+  8. **Échappement** - Ligne complète, catalyseur, silencieux
+  9. **Pré-Contrôle Technique** - Vérification avant passage au CT
+
+### 3. CTA BANNER (Call-to-Action)
+- Full-width RED banner
+- Text: "Un voyant allumé ? Un bruit suspect ? Passez nous voir sans rendez-vous !"
+- White button: "CONTACTEZ-NOUS"
+
+### 4. QUI SOMMES-NOUS ?
+- Section title: "QUI SOMMES-NOUS ?" (white)
+- Split layout: Text left (60%) + Image right (40%)
+- Main text:
+  "Okay Centre Auto, situé Route Nationale 568 à Port-de-Bouc, est votre garage multimarque indépendant de confiance. Interventions rapides sans rendez-vous, équipe qualifiée et certifiée, pièces d'origine garanties. Votre sécurité sur la route, notre priorité absolue."
+- Bullet points with checkmarks:
+  - "Équipe certifiée et formée en continu"
+  - "Transparence totale sur les prix"
+  - "Pièces d'origine constructeur"
+  - "Garantie constructeur préservée"
+- Two RED buttons: "PRENDRE RDV" and "NOS TARIFS"
+- Right side: Professional garage/mechanic image from Unsplash
+
+### 5. POURQUOI NOUS CHOISIR ?
+- Title: "POURQUOI NOUS CHOISIR ?" (white with RED accent)
+- 4 feature boxes in grid layout with icons:
+  - **25+ Ans d'Expérience** - "Depuis 1999, expertise reconnue à Port-de-Bouc"
+  - **Pièces d'Origine** - "Qualité garantie, constructeur agréé"
+  - **Prix Compétitifs** - "Tarifs transparents, devis gratuit systématique"
+  - **Service Rapide** - "Sans rendez-vous pour interventions urgentes"
+
+### 6. NOTRE PROCESSUS
+- Title: "NOTRE PROCESSUS" (white with RED)
+- Large RED card with image showing consultation/diagnostic
+- Process steps with arrow icons:
+  1. "Consultation" - Accueil et diagnostic initial
+  2. "Devis Gratuit" - Explication détaillée des travaux
+  3. "Réparation" - Intervention par nos mécaniciens certifiés
+  4. "Contrôle Qualité" - Vérification finale avant restitution
+
+### 7. MARQUES PRISES EN CHARGE
+- Title: "MARQUES PRISES EN CHARGE" (white with RED accent)
+- Subtitle: "Toutes marques · Véhicules essence et diesel · Garantie constructeur préservée"
+- Grid of 20+ car brand logos (monochrome/grayscale on dark background):
+  - French: Renault, Peugeot, Citroën, DS
+  - German: Volkswagen, Audi, BMW, Mercedes, Porsche, Opel
+  - Japanese: Toyota, Honda, Nissan, Mazda, Suzuki, Mitsubishi
+  - Italian: Fiat, Alfa Romeo, Lancia
+  - British: Mini, Land Rover
+  - Korean: Hyundai, Kia
+  - American: Ford
+- Use SVG logos or placeholder squares with brand names
+
+### 8. QUESTIONS FRÉQUENTES
+- Title: "QUESTIONS FRÉQUENTES" (white with RED)
+- Accordion-style expandable questions (dark cards):
+  1. **Où êtes-vous situés ?**
+     → "Okay Centre Auto, Route Nationale 568, Quartier Milan Sud, 13110 Port-de-Bouc. Accessible facilement depuis Martigues, Fos-sur-Mer et Marseille."
+  2. **Quels sont vos horaires d'ouverture ?**
+     → "Lundi au Vendredi : 8h-12h puis 14h-18h. Samedi et Dimanche : Fermé. Interventions urgentes possibles sur appel."
+  3. **Acceptez-vous les clients sans rendez-vous ?**
+     → "Oui ! Pour les urgences (voyant moteur, bruit anormal, pneu crevé), nous vous recevons directement. Pour les révisions complètes, nous recommandons de prendre rendez-vous."
+  4. **Proposez-vous des devis gratuits ?**
+     → "Tous nos devis sont gratuits et sans engagement. Nous vous expliquons en détail chaque intervention nécessaire."
+  5. **Gardez-vous la garantie constructeur ?**
+     → "Oui, nous utilisons exclusivement des pièces d'origine ou équivalentes certifiées, préservant ainsi votre garantie constructeur."
+
+### 9. PRENDRE RENDEZ-VOUS (Contact Section)
+- Title: "PRENDRE RENDEZ-VOUS" (white with RED)
+- Split layout: Contact form (left 50%) + Google Map (right 50%)
+- **Contact Form** (white fields on dark background):
+  - Input: Nom complet
+  - Input: Téléphone
+  - Input: Email
+  - Dropdown: Type de service (Vidange, Pneus, Freinage, Diagnostic, Autre)
+  - Textarea: Décrivez votre besoin
+  - RED submit button: "ENVOYER LA DEMANDE"
+- **Map & Info** (right side):
+  - Embedded Google Maps centered on Port-de-Bouc, RN 568
+  - Contact info card overlay:
+    - **Adresse**: Okay Centre Auto, Route Nationale 568, Quartier Milan Sud, 13110 Port-de-Bouc
+    - **Téléphone**: 04 42 06 40 60 (clickable link)
+    - **Email**: okaycentreauto@orange.fr
+    - **Horaires**: Lun-Ven 8h-12h / 14h-18h
+  - Button: "VOIR SUR GOOGLE MAPS" (opens in new tab)
+
+### 10. FOOTER
+- Dark background (#0a0a0a)
+- Three-column layout:
+  - **Column 1**: Okay Centre Auto logo + tagline "Votre expert auto à Port-de-Bouc depuis 1999"
+  - **Column 2**: 
+    - Title: "LIENS RAPIDES"
+    - Links: Nos Services | Qui sommes-nous ? | Prendre RDV | FAQ
+  - **Column 3**:
+    - Title: "CONTACT"
+    - Address, phone, email, hours
+- Bottom bar: "© 2025 Okay Centre Auto · Route Nationale 568, Port-de-Bouc · Tous droits réservés"
+- Social media icons (Facebook, Instagram placeholders)
+
+## TECHNICAL SPECIFICATIONS:
+- **Single HTML file** with embedded CSS and minimal JavaScript
+- **Tailwind CSS via CDN**: `<script src="https://cdn.tailwindcss.com"></script>`
+- **Font Awesome icons**: `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">`
+- **Google Fonts**: Inter or similar modern sans-serif
+- **Smooth scroll behavior** between sections
+- **Fade-in animations** on scroll using Intersection Observer
+- **Hover effects**: Cards scale to 1.05 on hover
+- **Mobile-responsive**: Test on 375px, 768px, 1024px, 1440px
+- **Base font size**: 18px minimum (accessibility for 50+ age group)
+- **All images**: Use Unsplash automotive/garage themed placeholders with proper attributions
+
+## COLOR PALETTE (Exact values):
+```css
+--bg-primary: #0a0a0a;
+--bg-secondary: #1a1a1a;
+--accent-red: #dc2626;
+--text-primary: #ffffff;
+--text-secondary: #9ca3af;
+--border-color: #2a2a2a;
+```
+
+## CRITICAL REMINDERS:
+- ✅ ALL content must be in FRENCH
+- ✅ Design must match the dark automotive reference image exactly
+- ✅ RED (#dc2626) for all CTAs and accents
+- ✅ High contrast white text on dark backgrounds
+- ✅ Professional, trustworthy, bold aesthetic
+- ✅ Mobile-first responsive design
+- ✅ No English text anywhere in the final output
+
+Generate the complete, production-ready `index.html` file now with all sections fully implemented.
