@@ -1,0 +1,508 @@
+You are tasked with building a COMPLETE, production-ready single-page website for "Okay Centre Auto" garage in Port-de-Bouc, France. This is a professional demo that will be presented to the client tomorrow. Follow these instructions EXACTLY.
+
+## 🎨 CRITICAL DESIGN SYSTEM (ABSOLUTE REQUIREMENTS)
+
+### COLOR PALETTE (Use these exact values):
+```css
+--navy-primary: #0F172A;      /* Main background, headers */
+--navy-secondary: #1E293B;    /* Cards, sections */
+--orange-primary: #F97316;    /* CTAs, accents, hover states */
+--orange-secondary: #FB923C;  /* Secondary buttons */
+--white: #FFFFFF;             /* Text on dark, section backgrounds */
+--gray-50: #F9FAFB;          /* Light section backgrounds */
+--gray-100: #F3F4F6;         /* Subtle borders */
+--gray-700: #374151;         /* Secondary text */
+--gray-900: #111827;         /* Body text on white */
+```
+
+### DESIGN PHILOSOPHY:
+- **NOT** a gaming/tech dark theme
+- **YES** to industrial professional automotive aesthetic
+- High contrast for 50+ year old client demographic
+- Clean, trustworthy, modern but not trendy
+- White backgrounds for content sections (readability priority)
+- Navy for headers/footers, Orange for all CTAs
+
+### TYPOGRAPHY:
+- Font: 'Inter' from Google Fonts (400, 600, 700 weights)
+- Base size: 18px minimum (accessibility requirement)
+- Headings: Bold, high contrast
+- Line height: 1.6 for body text (readability)
+
+---
+
+## 📋 SECTION-BY-SECTION IMPLEMENTATION GUIDE
+
+### 1. NAVIGATION BAR
+- **Position**: Sticky top, navy background (#0F172A)
+- **Content**:
+  - Left: Logo (tire icon + "Okay Centre Auto" text)
+  - Right: Phone number button (orange background)
+- **Mobile**: Hamburger menu with slide-in drawer
+- **Links**: Smooth scroll to sections (Nos Services, Qui sommes-nous, Contact)
+
+---
+
+### 2. HERO SECTION ⭐ CRITICAL
+- **Background**: 
+  - Use the uploaded file `hero-bg.jpg` (drone photo of garage on RN 568)
+  - Apply dark overlay: `rgba(15, 23, 42, 0.7)` for text readability
+  - Background-size: cover, background-position: center
+- **Content Structure**:
+```
+  [Large] GARAGE MULTIMARQUES PORT-DE-BOUC (white, bold)
+  [Medium] Expert Auto · Interventions Rapides · Route Nationale 568 (white)
+  [Badges in row]:
+    ✓ Sans Rendez-vous  |  ✓ Pièces d'Origine  |  ✓ Devis Gratuit
+  [Large Orange Button] PRENDRE RENDEZ-VOUS (link to #contact)
+  [Secondary White Button] 04 42 06 40 60 (tel: link)
+```
+- **Height**: 100vh (full screen)
+- **Animation**: Fade in on load
+
+---
+
+### 3. TRUST SIGNALS BAR (New Feature)
+- **Position**: Directly below hero
+- **Background**: White with subtle shadow
+- **Content**: 3 badge cards in a row with icons:
+  1. 🏆 "Garantie Constructeur Préservée" - Nous utilisons pièces d'origine
+  2. ⚙️ "Équipe Certifiée" - Mécaniciens formés constructeur
+  3. 💳 "Facilités de Paiement" - CB, espèces, virement acceptés
+- **Style**: Icons (orange), text (navy), centered alignment
+
+---
+
+### 4. NOS SERVICES SECTION ⭐ CRITICAL
+- **Background**: WHITE (#FFFFFF) for maximum readability
+- **Title**: "NOS SERVICES" (navy, centered, large)
+- **Subtitle**: "Toutes interventions mécaniques · Prix transparents" (gray)
+
+#### Service Cards Grid (3 columns on desktop, 1 on mobile):
+Each card must have:
+- **Background image** from Unsplash (use these search terms):
+  1. Pneumatiques: "car tire change workshop"
+  2. Vidange: "car oil change mechanic"
+  3. Freinage: "car brake pads repair"
+  4. Diagnostic: "car computer diagnostic"
+  5. Distribution: "car engine belt"
+  6. Climatisation: "car AC repair"
+  7. Amortisseurs: "car suspension"
+  8. Échappement: "car exhaust"
+  9. Pré-Contrôle: "car inspection"
+
+- **Overlay**: Dark gradient from bottom (better text readability)
+- **Content on card**:
+  - Icon (white, top-left)
+  - Service name (white, bold, large)
+  - Starting price (orange, "À partir de XX€")
+  - "En savoir plus →" link (white, hover orange)
+- **Hover effect**: Scale 1.05, brightness increase
+
+---
+
+### 5. PRICING ACCORDION (New Feature - UX Critical)
+- **Title**: "TARIFS DÉTAILLÉS" (navy)
+- **Format**: Expandable accordion (NOT a long list)
+- **Categories to include** (each expands when clicked):
+
+  **🔧 PNEUMATIQUES**
+  ├─ Montage pneu tourisme → 15€/pneu
+  ├─ Équilibrage → 10€/roue
+  ├─ Permutation 4 roues → 25€
+  └─ Réparation crevaison → 20€
+
+  **🛢️ VIDANGE & ENTRETIEN**
+  ├─ Vidange simple → 89€ (huile incluse)
+  ├─ Vidange + filtres → 120€
+  └─ Révision complète → À partir de 180€
+
+  **🛑 FREINAGE**
+  ├─ Plaquettes avant → 129€ (pièces + MO)
+  ├─ Disques avant → 189€
+  └─ Kit complet AV → 279€
+
+  **⚡ ÉLECTRIQUE & ÉLECTRONIQUE**
+  ├─ Diagnostic valise → 40€
+  ├─ Remplacement batterie → 89€ + prix batterie
+  └─ Alternateur/Démarreur → Devis sur diagnostic
+
+  **🔩 DISTRIBUTION & MOTEUR**
+  ├─ Courroie distribution → À partir de 450€
+  └─ Kit embrayage → À partir de 550€
+
+  **❄️ CLIMATISATION**
+  ├─ Recharge complète → 79€
+  └─ Recherche fuite + réparation → Devis après diagnostic
+
+  **📋 PRÉ-CONTRÔLE TECHNIQUE**
+  └─ Contrôle complet avant CT → 45€
+
+- **Style**: 
+  - Collapsed: Navy header with orange arrow icon
+  - Expanded: White background, gray text, prices in orange bold
+  - Smooth animation (0.3s ease)
+
+---
+
+### 6. QUI SOMMES-NOUS? (About Section)
+- **Background**: Gray-50 (#F9FAFB)
+- **Layout**: 50/50 split (text left, image right on desktop)
+- **Image**: 
+  - Use Unsplash: "mechanic working car repair shop professional"
+  - Round corners (border-radius: 1rem)
+  - Shadow for depth
+- **Text Content**:
+```
+  [Title] QUI SOMMES-NOUS? (navy, bold)
+  
+  [Paragraph 1]
+  Okay Centre Auto, situé Route Nationale 568 à Port-de-Bouc, est votre garage multimarque indépendant de confiance. Nous intervenons sur toutes marques de véhicules avec des pièces d'origine garanties.
+  
+  [Paragraph 2]
+  Notre équipe de mécaniciens certifiés assure des interventions rapides, avec ou sans rendez-vous. Transparence des prix, qualité du service et satisfaction client sont nos priorités.
+  
+  [Bullet points with checkmarks]:
+  ✓ Équipe formée en continu aux nouvelles technologies
+  ✓ Pièces d'origine constructeur - Garantie préservée
+  ✓ Devis gratuit et détaillé avant toute intervention
+  ✓ Interventions rapides possibles sans rendez-vous
+  
+  [Orange Button] PRENDRE RENDEZ-VOUS
+```
+
+---
+
+### 7. POURQUOI NOUS CHOISIR?
+- **Background**: White
+- **Title**: "POURQUOI NOUS CHOISIR?" (navy, centered)
+- **Grid**: 4 cards in row (2x2 on mobile)
+- **Each card**:
+  - Large icon (orange)
+  - Title (navy, bold)
+  - Description (gray)
+  - Light border, hover lifts with shadow
+
+  **Card 1**: 25+ Ans d'Expérience
+  Icon: 🏆 | "Depuis 1999, expertise reconnue à Port-de-Bouc et alentours"
+
+  **Card 2**: Pièces d'Origine
+  Icon: ⚙️ | "Pièces constructeur certifiées - Votre garantie préservée"
+
+  **Card 3**: Prix Transparents
+  Icon: 💰 | "Devis détaillé gratuit - Aucune surprise sur la facture"
+
+  **Card 4**: Service Rapide
+  Icon: ⚡ | "Interventions express et urgences acceptées sans RDV"
+
+---
+
+### 8. MARQUES PRISES EN CHARGE (New Section - Critical)
+- **Background**: Navy (#0F172A)
+- **Title**: "MARQUES PRISES EN CHARGE" (white, centered)
+- **Subtitle**: "Toutes marques · Essence & Diesel · Garantie constructeur préservée" (orange)
+- **Logo Grid**: 6 columns on desktop, 3 on mobile
+- **Logos to include** (use placeholder SVGs or find PNG logos):
+  - **French**: Renault, Peugeot, Citroën, DS Automobiles
+  - **German**: Volkswagen, Audi, BMW, Mercedes-Benz, Opel, Porsche
+  - **Japanese**: Toyota, Honda, Nissan, Mazda, Suzuki, Mitsubishi
+  - **Italian**: Fiat, Alfa Romeo, Lancia
+  - **British**: Mini, Land Rover
+  - **Korean**: Hyundai, Kia
+  - **American**: Ford, Chevrolet
+  - **Swedish**: Volvo
+- **Style**: 
+  - Default: Grayscale filter (filter: grayscale(100%) opacity(0.6))
+  - Hover: Full color (filter: grayscale(0%) opacity(1)) with scale(1.1)
+  - Transition: 0.3s ease
+  - White background squares with padding
+
+---
+
+### 9. FAQ SECTION
+- **Background**: Gray-50
+- **Title**: "QUESTIONS FRÉQUENTES" (navy)
+- **Format**: Expandable accordion (similar to pricing)
+- **Questions**:
+
+  1. **Où êtes-vous situés?**
+     → Okay Centre Auto, Route Nationale 568, Quartier Milan Sud, 13110 Port-de-Bouc. Facilement accessible depuis Martigues, Fos-sur-Mer et Marseille.
+
+  2. **Quels sont vos horaires?**
+     → Lundi au Vendredi: 8h-12h puis 14h-18h. Samedi et Dimanche: Fermé. Urgences possibles sur appel.
+
+  3. **Acceptez-vous sans rendez-vous?**
+     → Oui! Pour les urgences (voyant moteur, bruit suspect, pneu crevé), nous vous recevons immédiatement. Pour les révisions, nous recommandons de prendre RDV.
+
+  4. **Proposez-vous des devis gratuits?**
+     → Tous nos devis sont gratuits, détaillés et sans engagement. Nous expliquons chaque intervention nécessaire.
+
+  5. **Ma garantie constructeur est-elle préservée?**
+     → Absolument. Nous utilisons exclusivement des pièces d'origine ou équivalentes certifiées.
+
+  6. **Quels moyens de paiement acceptez-vous?**
+     → Carte bancaire, espèces, virement, et facilités de paiement sur demande pour interventions importantes.
+
+---
+
+### 10. AI CHATBOT WIDGET (New Feature - Critical) ⭐
+
+#### Floating Chat Button:
+- **Position**: Fixed bottom-right (30px from bottom, 30px from right)
+- **Z-index**: 9999 (always on top)
+- **Style**: 
+  - Orange circular button (60px diameter)
+  - White chat bubble icon
+  - Subtle bounce animation (infinite)
+  - Shadow for depth
+- **On Click**: Opens chat window
+
+#### Chat Window:
+- **Position**: Fixed bottom-right (100px from bottom, 30px from right)
+- **Size**: 380px wide × 500px tall (responsive on mobile)
+- **Style**: 
+  - White background, rounded corners
+  - Navy header with "Assistant Okay Centre Auto" + close button
+  - Chat area with messages
+  - Input field at bottom (disabled - demo only)
+
+#### Chat Flow (Pre-scripted mock conversation):
+```
+[BOT] Bonjour! 👋 Je suis l'assistant virtuel d'Okay Centre Auto. Comment puis-je vous aider?
+
+[Buttons]
+[Demander un devis] [Prendre RDV] [Voir les tarifs]
+
+[USER clicks "Demander un devis"]
+
+[BOT] Parfait! Pour vous donner une estimation:
+Quel est le modèle de votre véhicule?
+
+[USER] Renault Clio
+
+[BOT] Excellent! Quelle intervention souhaitez-vous?
+
+[Buttons in chat]
+[Vidange] [Pneus] [Freinage] [Révision] [Autre]
+
+[USER clicks "Vidange"]
+
+[BOT] Vidange complète pour Renault Clio:
+💰 À partir de 89€ (huile + filtre inclus)
+⏱️ Durée: environ 45 minutes
+
+Souhaitez-vous:
+[Prendre RDV] [Appeler maintenant] [Recevoir devis par email]
+
+[USER clicks "Appeler maintenant"]
+
+[BOT] Parfait! Appelez-nous directement au:
+📞 04 42 06 40 60
+Ou passez sans rendez-vous au garage!
+```
+
+**Implementation**: Use JavaScript state to show/hide messages with typing indicator animation between messages.
+
+---
+
+### 11. MOBILE STICKY ACTION BAR (New Feature - Mobile Only) ⭐
+
+- **Display**: Only visible on screens < 768px width
+- **Position**: Fixed bottom, full width, z-index 9998
+- **Background**: White with top shadow
+- **Content**: Two large buttons side-by-side:
+
+  **[📞 APPELER]**
+  - Background: Orange (#F97316)
+  - Text: White, bold
+  - Icon: Phone
+  - Action: `tel:0442064060`
+  - Width: 50%
+
+  **[💬 CHAT]**
+  - Background: Green (#22C55E) - WhatsApp color
+  - Text: White, bold
+  - Icon: Message bubble
+  - Action: Opens chatbot widget
+  - Width: 50%
+
+- **Style**: 
+  - Buttons: 60px tall (easy thumb tap)
+  - Safe area padding for iPhone notch
+  - Smooth slide-up animation on page load
+
+---
+
+### 12. CONTACT SECTION
+- **Background**: White
+- **Title**: "PRENDRE RENDEZ-VOUS" (navy, centered)
+- **Layout**: Split 50/50 (form left, map right)
+
+#### Contact Form:
+- Fields:
+  - Nom complet (required)
+  - Téléphone (required, French format validation)
+  - Email (required)
+  - Type de service (dropdown: Vidange, Pneus, Freinage, Révision, Diagnostic, Autre)
+  - Marque et modèle (text input)
+  - Message / Description du problème (textarea)
+- Orange submit button: "ENVOYER LA DEMANDE"
+- Form validation with error messages
+- Success message on submit (demo - no backend)
+
+#### Map & Info Card:
+- **Google Maps Embed**: 
+  - Center on: Port-de-Bouc, Route Nationale 568
+  - Zoom level: 15
+  - Custom marker if possible
+  - Link to open in Google Maps
+- **Info Card Overlay** (white background, shadow):
+```
+  📍 Okay Centre Auto
+  Route Nationale 568
+  Quartier Milan Sud
+  13110 Port-de-Bouc
+
+  📞 04 42 06 40 60
+  ✉️ okaycentreauto@orange.fr
+
+  🕐 Lun-Ven: 8h-12h / 14h-18h
+  🚫 Sam-Dim: Fermé
+```
+  [Button] ITINÉRAIRE GOOGLE MAPS
+
+---
+
+### 13. FOOTER
+- **Background**: Navy (#0F172A)
+- **Text**: White/Gray-400
+
+#### Layout (3 columns on desktop):
+
+**Column 1: About**
+- Okay Centre Auto logo (white version)
+- Tagline: "Votre expert auto à Port-de-Bouc depuis 1999"
+- Short description (2-3 lines)
+
+**Column 2: Liens Rapides**
+- Nos Services
+- Qui sommes-nous?
+- Tarifs
+- FAQ
+- Contact
+(Smooth scroll links)
+
+**Column 3: Contact & Horaires**
+- Address (with map pin icon)
+- Phone (clickable)
+- Email (clickable)
+- Hours with clock icon
+
+**Bottom Bar**:
+- Left: © 2025 Okay Centre Auto - Tous droits réservés
+- Center: Mentions légales | CGV (placeholder links)
+- Right: Social icons (Facebook, Instagram placeholders)
+
+---
+
+## 🛠️ TECHNICAL REQUIREMENTS
+
+### Must Use:
+- **Single HTML file** (index.html)
+- **Tailwind CSS via CDN**: 
+```html
+  <script src="https://cdn.tailwindcss.com"></script>
+```
+- **Font Awesome icons**:
+```html
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+```
+- **Google Fonts**:
+```html
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+```
+
+### JavaScript Features:
+1. **Smooth scroll** for navigation links
+2. **Intersection Observer** for fade-in animations on scroll
+3. **Accordion toggle** for pricing and FAQ sections
+4. **Chatbot widget** show/hide functionality
+5. **Mobile menu** hamburger toggle
+6. **Form validation** (demo - no backend submission)
+
+### Responsive Breakpoints:
+- Mobile: < 768px (1 column layouts, sticky mobile bar visible)
+- Tablet: 768px - 1024px (2 column layouts)
+- Desktop: > 1024px (3+ column layouts)
+
+### Performance:
+- Lazy load images (loading="lazy")
+- Optimize Unsplash image URLs (add ?w=800 or appropriate width)
+- Minimize inline CSS (use Tailwind utilities)
+- All animations < 0.3s for smooth UX
+
+### Accessibility:
+- All buttons have aria-labels
+- Form inputs have labels (can be visually hidden)
+- Sufficient color contrast (WCAG AA minimum)
+- Focus states on all interactive elements
+- Alt text on all images
+
+---
+
+## 📦 IMAGE REQUIREMENTS
+
+### Required from User:
+- `hero-bg.jpg` - Drone photo of garage on RN 568
+
+### Use Unsplash for:
+- Service card backgrounds (specific searches provided above)
+- About section mechanic photo
+- Process/workflow section images
+
+### Format:
+```html
+<img src="https://images.unsplash.com/photo-[ID]?w=800&q=80" alt="Description en français" loading="lazy">
+```
+
+---
+
+## ✅ QUALITY CHECKLIST
+
+Before considering the work complete, verify:
+
+- [ ] ALL text is in French (zero English content)
+- [ ] Color scheme matches exactly (Navy #0F172A + Orange #F97316)
+- [ ] Hero uses uploaded `hero-bg.jpg` with dark overlay
+- [ ] All 9 service cards have real Unsplash backgrounds
+- [ ] Pricing accordion collapses/expands smoothly
+- [ ] Car brand logos grayscale → color on hover
+- [ ] AI chatbot opens and shows mock conversation
+- [ ] Mobile sticky bar ONLY shows on < 768px screens
+- [ ] Contact form validates inputs (demo only)
+- [ ] Google Maps embedded correctly
+- [ ] Footer has all 3 columns with correct info
+- [ ] Smooth scroll works on all nav links
+- [ ] Fade-in animations trigger on scroll
+- [ ] Mobile menu hamburger works
+- [ ] All CTAs link to correct sections or phone number
+- [ ] Base font size minimum 18px
+- [ ] Site is fully responsive on 375px, 768px, 1440px
+- [ ] No console errors
+- [ ] All images have alt text in French
+
+---
+
+## 🚀 FINAL NOTES
+
+This is a CLIENT DEMO for tomorrow. The site must:
+- Look like a €3000+ professional website
+- Be 100% functional (no broken features)
+- Load fast (under 3 seconds)
+- Work perfectly on the client's smartphone (likely Android)
+- Impress a 50+ year old garage owner
+- Be ready to deploy with ONE file (index.html)
+
+The client's decision to hire us depends on this demo. Build it as if your reputation depends on it.
+
+Generate the complete, production-ready HTML file now.
