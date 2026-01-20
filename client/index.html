@@ -1036,38 +1036,33 @@
             const slides = document.querySelectorAll('.testimonial-slide');
             const nextBtn = document.getElementById('next-testimonial');
             const prevBtn = document.getElementById('prev-testimonial');
-            let currentSlide = 0;
-
-            function updateSlider() {
-                track.style.transform = `translateX(-${currentSlide * 100}%)`;
-            }
-
-            function nextSlide() {
-                currentSlide = (currentSlide + 1) % slides.length;
-                updateSlider();
-            }
-
-            function prevSlide() {
-                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-                updateSlider();
-            }
-
-            nextBtn.onclick = nextSlide;
-            prevBtn.onclick = prevSlide;
-
-            // Auto-advance testimonials
-            let slideInterval = setInterval(nextSlide, 5000);
             
-            track.parentElement.onmouseenter = () => clearInterval(slideInterval);
-            track.parentElement.onmouseleave = () => slideInterval = setInterval(nextSlide, 5000);
-        });
-    </script>
-</body>
-</html>
-                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
-                    }, 800);
-                };
-            });
+            if (track && slides.length > 0 && nextBtn && prevBtn) {
+                let currentSlide = 0;
+
+                function updateSlider() {
+                    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                }
+
+                function nextSlide() {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    updateSlider();
+                }
+
+                function prevSlide() {
+                    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    updateSlider();
+                }
+
+                nextBtn.onclick = nextSlide;
+                prevBtn.onclick = prevSlide;
+
+                // Auto-advance testimonials
+                let slideInterval = setInterval(nextSlide, 5000);
+                
+                track.parentElement.onmouseenter = () => clearInterval(slideInterval);
+                track.parentElement.onmouseleave = () => slideInterval = setInterval(nextSlide, 5000);
+            }
         });
     </script>
 </body>
