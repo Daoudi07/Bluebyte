@@ -67,15 +67,50 @@
         .ticker-wrap {
             display: flex;
             overflow: hidden;
+            background: #0F172A;
+            padding: 2rem 0;
         }
         .ticker-move {
             display: flex;
             white-space: nowrap;
-            animation: ticker 30s linear infinite;
+            animation: ticker 40s linear infinite;
+            align-items: center;
+        }
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4rem;
+            min-width: 250px;
+        }
+        .brand-logo {
+            height: 60px;
+            width: auto;
+            filter: brightness(0) invert(1) opacity(0.8);
+            transition: all 0.3s ease;
+        }
+        .brand-logo:hover {
+            filter: brightness(0) invert(1) opacity(1);
+            transform: scale(1.1);
         }
         @keyframes ticker {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
+        }
+
+        /* Testimonials Slider */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 1rem;
         }
 
         /* Accordion Transition */
@@ -209,6 +244,40 @@
             </div>
         </div>
     </section>
+
+    <!-- 3. BRAND TICKER SECTION -->
+    <div class="bg-navy-primary py-12 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
+            <h3 class="text-white font-bold uppercase tracking-[0.3em] text-sm mb-2">MARQUES PRISES EN CHARGE</h3>
+            <p class="text-white/60 text-xs uppercase tracking-widest">Toutes marques · Essence & Diesel · Garantie constructeur préservée</p>
+        </div>
+        <div class="ticker-wrap">
+            <div class="ticker-move" id="brand-ticker">
+                <!-- Logos will be duplicated for infinite scroll -->
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/audi/white" class="brand-logo" alt="Audi"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/volkswagen/white" class="brand-logo" alt="Volkswagen"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/opel/white" class="brand-logo" alt="Opel"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/citroen/white" class="brand-logo" alt="Citroën"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/landrover/white" class="brand-logo" alt="Land Rover"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/mercedes/white" class="brand-logo" alt="Mercedes"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/renault/white" class="brand-logo" alt="Renault"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/peugeot/white" class="brand-logo" alt="Peugeot"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/bmw/white" class="brand-logo" alt="BMW"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/ford/white" class="brand-logo" alt="Ford"></div>
+                <!-- Duplicate for seamless loop -->
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/audi/white" class="brand-logo" alt="Audi"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/volkswagen/white" class="brand-logo" alt="Volkswagen"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/opel/white" class="brand-logo" alt="Opel"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/citroen/white" class="brand-logo" alt="Citroën"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/landrover/white" class="brand-logo" alt="Land Rover"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/mercedes/white" class="brand-logo" alt="Mercedes"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/renault/white" class="brand-logo" alt="Renault"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/peugeot/white" class="brand-logo" alt="Peugeot"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/bmw/white" class="brand-logo" alt="BMW"></div>
+                <div class="ticker-item"><img src="https://cdn.simpleicons.org/ford/white" class="brand-logo" alt="Ford"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- 4. NOS SERVICES SECTION -->
     <section id="services" class="py-32 bg-white">
@@ -954,9 +1023,47 @@
                     const data = serviceData[service];
                     document.getElementById('service-price').innerText = data.price;
                     document.getElementById('service-details').innerText = data.details;
-
+                    
                     setTimeout(() => {
                         document.getElementById('bot-msg-3').classList.remove('hidden');
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    }, 800);
+                };
+            });
+
+            // Testimonials Logic
+            const track = document.getElementById('testimonial-track');
+            const slides = document.querySelectorAll('.testimonial-slide');
+            const nextBtn = document.getElementById('next-testimonial');
+            const prevBtn = document.getElementById('prev-testimonial');
+            let currentSlide = 0;
+
+            function updateSlider() {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlider();
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                updateSlider();
+            }
+
+            nextBtn.onclick = nextSlide;
+            prevBtn.onclick = prevSlide;
+
+            // Auto-advance testimonials
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            track.parentElement.onmouseenter = () => clearInterval(slideInterval);
+            track.parentElement.onmouseleave = () => slideInterval = setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>
                         messagesContainer.scrollTop = messagesContainer.scrollHeight;
                     }, 800);
                 };
